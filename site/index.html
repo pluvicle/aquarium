@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋世界水族馆</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: '微软雅黑', sans-serif;
+        }
+        .hero-bg-carousel {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 70vh;
+            min-height: 500px;
+            max-height: 900px;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .carousel-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.2s;
+        }
+        .carousel-img.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .hero .container, .hero-content, .hero-nav {
+            position: relative;
+            z-index: 2;
+        }
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 0;
+            max-height: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #111;
+            padding: 0;
+        }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        @media (max-width: 768px) {
+            .hero, .hero-bg-carousel {
+                height: 38vh;
+                min-height: 220px;
+                max-height: 350px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+        .custom-carousel {
+            width: 100%;
+            max-width: 100%;
+            height: 100vh;
+            min-height: 0;
+            max-height: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            padding: 0;
+        }
+        .carousel-main {
+            width: 100%;
+            max-width: 100%;
+            height: 100vh;
+            min-height: 0;
+            max-height: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        #main-carousel-img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            border-radius: 0 !important;
+            background: none;
+            filter: none;
+            opacity: 1 !important;
+            transition: opacity 0.5s;
+            display: block;
+            box-shadow: none !important;
+            margin: 0 auto;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100vh;
+        }
+        .carousel-thumbs { /* display:none !important; */ }
+        @media (max-width: 1200px) {
+            .custom-carousel { max-width: 100%; gap: 32px; }
+            .carousel-main { max-width: 100%; }
+            #main-carousel-img { max-width: 900px; height: 520px; }
+            .carousel-thumbs { flex: 0 0 90px; gap: 16px; }
+            .carousel-thumb { width: 80px; height: 50px; }
+        }
+        @media (max-width: 900px) {
+            .custom-carousel { flex-direction: column; gap: 24px; }
+            .carousel-main { max-width: 100%; }
+            #main-carousel-img { height: 220px; }
+            .carousel-thumbs { flex-direction: row; gap: 12px; }
+            .carousel-thumb { width: 70px; height: 45px; }
+        }
+        @media (max-width: 600px) {
+            .hero { padding: 20px 0; }
+            #main-carousel-img { height: 120px; }
+            .carousel-thumb { width: 40px; height: 28px; }
+        }
+        .news-img-penguin {
+            object-position: top center !important;
+        }
+        /* 海洋主题主色调 */
+        :root {
+            --ocean-blue: #005fa3;
+            --deep-blue: #003c6c;
+            --coral-blue: #00bcd4;
+            --light-blue: #e0f7fa;
+            --white: #fff;
+        }
+        /* 分类导航 */
+        .news-categories {
+            background: linear-gradient(90deg, var(--light-blue) 0%, #b3e5fc 100%);
+            border-bottom: none;
+            box-shadow: 0 4px 16px rgba(0,95,163,0.08);
+            position: relative;
+            padding-bottom: 30px;
+        }
+        .news-categories::after {
+            content: none;
+        }
+        /* 新闻卡片 */
+        .news-card {
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0,95,163,0.10);
+            border: 2px solid var(--light-blue);
+            overflow: hidden;
+            background: var(--white);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .news-card:hover {
+            box-shadow: 0 12px 32px rgba(0,95,163,0.18);
+            transform: translateY(-8px) scale(1.03);
+        }
+        /* 卡片图片下水波 */
+        .news-image {
+            border-bottom: 4px solid var(--coral-blue);
+            position: relative;
+        }
+        .news-image::after {
+            content: none;
+        }
+        /* 分页按钮 */
+        .pagination a, .pagination span {
+            border-radius: 50%;
+            background: var(--light-blue);
+            color: var(--ocean-blue);
+            box-shadow: 0 2px 8px rgba(0,95,163,0.08);
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+        .pagination a.active, .pagination a:hover {
+            background: var(--ocean-blue);
+            color: var(--white);
+            box-shadow: 0 4px 16px rgba(0,95,163,0.18);
+        }
+        /* 公告icon点缀 */
+        .announcement-item::before {
+            content: '';
+            display: inline-block;
+            width: 10px; height: 10px;
+            background: var(--ocean-blue);
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .announcement-item .date::before {
+            content: '';
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: var(--coral-blue);
+            border-radius: 50%;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        /* 轮播图指示器样式 */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicator:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.2);
+        }
+
+        .indicator.active {
+            background: var(--ocean-blue);
+            border-color: white;
+            transform: scale(1.2);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .carousel-indicators {
+                bottom: 20px;
+                gap: 8px;
+            }
+
+            .indicator {
+                width: 10px;
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/logo-fish.PNG" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about/introduction.html">馆内介绍</a></li>
+                            <li><a href="about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="visit/guide.html">参观指南</a></li>
+                            <li><a href="visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="ocean/species.html">生物图谱</a></li>
+                            <li><a href="ocean/encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="login.html" class="login-btn">登录</a>
+                    <a href="register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="custom-carousel">
+                <div class="carousel-main" style="display:flex;align-items:center;justify-content:center;position:relative;">
+                    <img id="main-carousel-img" src="images/轮播图1.PNG" alt="主图" style="object-fit:cover;display:block;border-radius:0;box-shadow:none;margin:0 auto;z-index:1;">
+
+                    <!-- 底部指示器 -->
+                    <div class="carousel-indicators">
+                        <span class="indicator active" onclick="goToSlide(0)"></span>
+                        <span class="indicator" onclick="goToSlide(1)"></span>
+                        <span class="indicator" onclick="goToSlide(2)"></span>
+                    </div>
+
+                    <div class="carousel-thumbs-row" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-announcements">
+            <div class="container">
+                <div class="section-grid">
+                    <div class="latest-news">
+                        <h2 class="fade-in">最新动态</h2>
+                        <div class="news-list">
+                            <article class="news-item fade-in">
+                                <div class="news-image">
+                                    <img src="images/news/news4.jpg" alt="夜宿水族馆活动">
+                                </div>
+                                <div class="news-content">
+                                    <h3>夜宿水族馆活动火热报名中</h3>
+                                    <p><span class="news-date">2025-05-01</span> 2025年"夜宿水族馆"活动开放报名，体验与海洋生物共眠的奇妙夜晚...</p>
+                                    <a href="about/news-detail1.html" class="read-more">查看详情</a>
+                                </div>
+                            </article>
+                            <article class="news-item fade-in">
+                                <div class="news-image">
+                                    <img src="images/news/news3.PNG" alt="极地企鹅宝宝首次亮相" class="news-img-penguin">
+                                </div>
+                                <div class="news-content">
+                                    <h3>极地企鹅宝宝集体亮相</h3>
+                                    <p><span class="news-date">2025-04-12</span> 今年春天，极地展区迎来了多只可爱的企鹅宝宝，它们活泼好动，憨态可掬，成为全馆的新宠。欢迎大家前来见证小企鹅们的成长时刻！</p>
+                                    <a href="about/news-detail2.html" class="read-more">查看详情</a>
+                                </div>
+                            </article>
+                            <article class="news-item fade-in">
+                                <div class="news-image">
+                                    <img src="images/news/news2.PNG" alt="海洋环保主题展圆满落幕">
+                                </div>
+                                <div class="news-content">
+                                    <h3>海洋环保主题展圆满落幕</h3>
+                                    <p><span class="news-date">2025-03-05</span> 2025年海洋环保主题展吸引了上万名游客参与，提升了公众环保意识...</p>
+                                    <a href="about/news-detail3.html" class="read-more">查看详情</a>
+                                </div>
+                            </article>
+                            <article class="news-item fade-in">
+                                <div class="news-image">
+                                    <img src="images/news/news1.PNG" alt="新物种加入我们的大家庭">
+                                </div>
+                                <div class="news-content">
+                                    <h3>新生物：威廉多彩海蛞蝓</h3>
+                                    <p><span class="news-date">2025-01-18</span> 我们迎来了色彩斑斓的新朋友——威廉多彩海蛞蝓（Chromodoris willani）！它身披蓝白相间的花纹，动作优雅，是珊瑚礁中的"小精灵"。快来水族馆一睹它的风采吧！</p>
+                                    <a href="about/news-detail4.html" class="read-more">查看详情</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="announcements">
+                        <h2 class="fade-in">公告</h2>
+                        <div class="announcement-list">
+                            <div class="announcement-item fade-in">
+                                <span class="date">2025-05-01</span>
+                                <p><a href="about/news-detail5.html" class="notice-link">五一假期开放时间调整通知</a></p>
+                            </div>
+                            <div class="announcement-item fade-in">
+                                <span class="date">2025-04-15</span>
+                                <p><a href="about/news-detail6.html" class="notice-link">水族馆部分展区临时维护公告</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fade-in">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：XX市XX区XX路XX号</p>
+                    <p>电话：XXX-XXXX-XXXX</p>
+                    <p>邮箱：info@aquarium.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>开放时间</h3>
+                    <p>周一至周日：09:00-17:00</p>
+                    <p>（最后入场时间16:30）</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <!-- 登录注册按钮已删除 -->
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 海洋世界水族馆 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 新的导航栏滚动隐藏脚本
+        (function() {
+            const nav = document.querySelector('.main-nav');
+            if (!nav) return;
+
+            let lastScrollY = window.scrollY;
+            let isHidden = false;
+
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                // 向下滚动且超过导航栏高度
+                if (currentScrollY > lastScrollY && currentScrollY > nav.offsetHeight) {
+                    if (!isHidden) {
+                        nav.classList.add('nav-hidden');
+                        isHidden = true;
+                    }
+                } else { // 向上滚动
+                    if (isHidden) {
+                        nav.classList.remove('nav-hidden');
+                        isHidden = false;
+                    }
+                }
+                lastScrollY = currentScrollY;
+            });
+        })();
+
+        // 轮播切换脚本
+        (function() {
+            const images = [
+                'images/轮播图1.PNG',
+                'images/轮播图2.jpg',
+                'images/轮播图3.jpg'
+            ];
+            let idx = 0;
+            let autoPlayInterval;
+            const mainImg = document.getElementById('main-carousel-img');
+            const indicators = document.querySelectorAll('.indicator');
+
+            function show(idxToShow) {
+                idx = idxToShow;
+                mainImg.style.opacity = 0.3;
+                setTimeout(() => {
+                    mainImg.src = images[idx];
+                    mainImg.style.opacity = 1;
+                }, 200);
+
+                // 更新指示器状态
+                indicators.forEach((indicator, i) => {
+                    if (i === idx) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+
+            // 直接跳转到指定幻灯片
+            window.goToSlide = function(slideIndex) {
+                show(slideIndex);
+                resetAutoPlay();
+            };
+
+            // 重置自动播放
+            function resetAutoPlay() {
+                if (autoPlayInterval) {
+                    clearInterval(autoPlayInterval);
+                }
+                autoPlayInterval = setInterval(() => {
+                    show((idx + 1) % images.length);
+                }, 8000);
+            }
+
+            // 启动自动播放
+            resetAutoPlay();
+
+            // 鼠标悬停时暂停自动播放
+            const carousel = document.querySelector('.custom-carousel');
+            carousel.addEventListener('mouseenter', () => {
+                if (autoPlayInterval) {
+                    clearInterval(autoPlayInterval);
+                }
+            });
+
+            carousel.addEventListener('mouseleave', () => {
+                resetAutoPlay();
+            });
+        })();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryList = document.querySelector('.category-list');
+            if (!categoryList || !document.querySelector('.pagination')) return;
+            const categoryBtns = categoryList.querySelectorAll('li');
+            const newsRows = Array.from(document.querySelectorAll('.news-row'));
+            const pagination = document.querySelector('.pagination');
+            const pageLinks = pagination.querySelectorAll('a:not(.next)');
+            const pageSize = 8;
+            let currentPage = 1;
+            let filteredRows = newsRows; // 新增：当前筛选下的新闻
+
+            function showPage(page) {
+                currentPage = page;
+                filteredRows.forEach((row, i) => {
+                    row.style.display = (i >= (page-1)*pageSize && i < page*pageSize) ? '' : 'none';
+                });
+                // 其它未筛选的新闻全部隐藏
+                newsRows.forEach(row => {
+                    if (!filteredRows.includes(row)) row.style.display = 'none';
+                });
+                pageLinks.forEach((a, idx) => {
+                    if(idx+1 === page) a.classList.add('active');
+                    else a.classList.remove('active');
+                });
+            }
+
+            pageLinks.forEach((a, idx) => {
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showPage(idx+1);
+                });
+            });
+
+            // 分类筛选
+            categoryList.addEventListener('click', function(e) {
+                let li = e.target.closest('li');
+                if (!li) return;
+                categoryBtns.forEach(btn => btn.classList.remove('active'));
+                li.classList.add('active');
+                const cat = li.getAttribute('data-category');
+                if (cat === 'all') {
+                    filteredRows = newsRows;
+                } else {
+                    filteredRows = newsRows.filter(row => row.getAttribute('data-category') === cat);
+                }
+                showPage(1);
+            });
+
+            // 公告锚点跳转
+            document.querySelectorAll('.notice-link').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    const id = this.getAttribute('href');
+                    const target = document.querySelector(id);
+                    if(target) {
+                        e.preventDefault();
+                        target.scrollIntoView({behavior:'smooth'});
+                    }
+                });
+            });
+
+            // 初始分页
+            showPage(1);
+        });
+    </script>
+</body>
+</html>

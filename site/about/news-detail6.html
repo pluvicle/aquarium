@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水族馆部分展区临时维护公告 - 海洋世界水族馆</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .notice-detail {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,95,163,0.1);
+        }
+        
+        .notice-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--ocean-blue);
+        }
+        
+        .notice-title {
+            font-size: 2.2rem;
+            color: var(--ocean-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .notice-meta {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .notice-content {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .maintenance-schedule {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .schedule-title {
+            font-size: 1.3rem;
+            color: #e65100;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .maintenance-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #ffcc80;
+        }
+        
+        .maintenance-area {
+            font-weight: 600;
+            color: #e65100;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .maintenance-time {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .maintenance-reason {
+            color: #333;
+            font-style: italic;
+        }
+        
+        .affected-areas {
+            background: #f3e5f5;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #9c27b0;
+        }
+        
+        .affected-title {
+            font-size: 1.3rem;
+            color: #7b1fa2;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .area-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .area-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px solid rgba(156, 39, 176, 0.1);
+        }
+        
+        .area-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .area-list li::before {
+            content: '🔧';
+            position: absolute;
+            left: 0;
+            top: 10px;
+        }
+        
+        .alternative-suggestions {
+            background: #e8f5e8;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .suggestions-title {
+            font-size: 1.3rem;
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .suggestion-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #a5d6a7;
+        }
+        
+        .suggestion-name {
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        .suggestion-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .important-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .important-title {
+            color: #856404;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .compensation-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #2196f3;
+        }
+        
+        .compensation-title {
+            font-size: 1.3rem;
+            color: #1565c0;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .compensation-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+        
+        .compensation-icon {
+            color: #2196f3;
+            font-size: 1.2rem;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--ocean-blue) 0%, var(--deep-blue) 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ocean-blue);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+        
+        .back-link:hover {
+            color: var(--deep-blue);
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .notice-detail {
+                padding: 20px 15px;
+            }
+            
+            .notice-title {
+                font-size: 1.8rem;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .area-list li {
+                padding-left: 25px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/styles/visit-theme.css">
+    <link rel="stylesheet" href="/styles/editorial.css">
+</head>
+<body class="visit-theme editorial-theme article-theme">
+    <header>
+        <nav class="main-nav" aria-label="网站导航">
+            <div class="container">
+                <div class="logo">
+                    <a href="/index.html">
+                        <img src="/images/logo-fish.PNG" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="/index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="active">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/about/introduction.html">馆内介绍</a></li>
+                            <li><a href="/about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/visit/guide.html">参观指南</a></li>
+                            <li><a href="/visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/ocean/species.html">生物图谱</a></li>
+                            <li><a href="/ocean/encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="/login.html" class="login-btn">登录</a>
+                    <a href="/register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="visit-banner article-banner">
+            <div class="container">
+                <p>通知公告</p>
+            </div>
+        </section>
+
+        <section class="notice-detail fade-in">
+            <a href="news.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                返回新闻列表
+            </a>
+            
+            <div class="notice-header">
+                <h1 class="notice-title">水族馆部分展区临时维护公告</h1>
+                <div class="notice-meta">
+                    <i class="fas fa-calendar-alt"></i> 发布时间：2025年4月15日
+                    <span style="margin: 0 10px;">|</span>
+                    <i class="fas fa-eye"></i> 阅读次数：2,156
+                    <span style="margin: 0 10px;">|</span>
+                    <i class="fas fa-tools"></i> 维护进度：<span id="progress-text">65%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+            </div>
+            
+            <div class="notice-content">
+                <p>尊敬的游客朋友们：</p>
+                
+                <p>为了确保海洋生物的健康安全和为游客提供更好的参观体验，海洋世界水族馆将对部分展区进行定期维护和设备升级。维护期间，相关展区将暂时关闭，但水族馆其他区域正常开放。</p>
+                
+                <div class="maintenance-schedule">
+                    <h3 class="schedule-title">
+                        <i class="fas fa-tools"></i> 维护时间安排
+                    </h3>
+                    
+                    <div class="maintenance-item">
+                        <div class="maintenance-area">深海展区</div>
+                        <div class="maintenance-time">维护时间：2025年4月20日 - 5月10日（预计20天）</div>
+                        <div class="maintenance-reason">维护原因：水循环系统升级、玻璃清洁、生物健康检查</div>
+                    </div>
+                    
+                    <div class="maintenance-item">
+                        <div class="maintenance-area">珊瑚礁展区</div>
+                        <div class="maintenance-time">维护时间：2025年4月25日 - 5月5日（预计10天）</div>
+                        <div class="maintenance-reason">维护原因：珊瑚礁生态系统优化、水质调节系统维护</div>
+                    </div>
+                    
+                    <div class="maintenance-item">
+                        <div class="maintenance-area">触摸池区域</div>
+                        <div class="maintenance-time">维护时间：2025年4月28日 - 5月8日（预计10天）</div>
+                        <div class="maintenance-reason">维护原因：消毒系统升级、安全设施检查</div>
+                    </div>
+                </div>
+                
+                <div class="affected-areas">
+                    <h3 class="affected-title">
+                        <i class="fas fa-exclamation-circle"></i> 受影响的展区
+                    </h3>
+                    <ul class="area-list">
+                        <li><strong>深海展区：</strong>包括深海鱼类展示、深海环境模拟等区域</li>
+                        <li><strong>珊瑚礁展区：</strong>包括热带珊瑚礁、热带鱼类展示区域</li>
+                        <li><strong>触摸池区域：</strong>包括海星、海胆等海洋生物触摸体验区</li>
+                        <li><strong>相关配套设施：</strong>深海展区休息区、珊瑚礁科普展示区</li>
+                    </ul>
+                </div>
+                
+                <div class="alternative-suggestions">
+                    <h3 class="suggestions-title">
+                        <i class="fas fa-lightbulb"></i> 替代参观建议
+                    </h3>
+                    
+                    <div class="suggestion-item">
+                        <div class="suggestion-name">极地展区</div>
+                        <div class="suggestion-desc">观看可爱的企鹅、海豹等极地动物，体验极地冰雪世界</div>
+                    </div>
+                    
+                    <div class="suggestion-item">
+                        <div class="suggestion-name">热带雨林展区</div>
+                        <div class="suggestion-desc">探索热带雨林生态系统，观赏热带鱼类和植物</div>
+                    </div>
+                    
+                    <div class="suggestion-item">
+                        <div class="suggestion-name">海豚表演剧场</div>
+                        <div class="suggestion-desc">观看精彩的海豚表演，了解海豚的智慧和技能</div>
+                    </div>
+                    
+                    <div class="suggestion-item">
+                        <div class="suggestion-name">海洋科普教育中心</div>
+                        <div class="suggestion-desc">参与互动科普活动，学习海洋知识</div>
+                    </div>
+                    
+                    <div class="suggestion-item">
+                        <div class="suggestion-name">海洋餐厅</div>
+                        <div class="suggestion-desc">在海洋主题餐厅用餐，享受美食的同时欣赏海洋景观</div>
+                    </div>
+                </div>
+                
+                <div class="important-notice">
+                    <h3 class="important-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        重要提醒
+                    </h3>
+                    <ul>
+                        <li><strong>门票政策：</strong>维护期间门票价格不变，但建议提前了解展区开放情况</li>
+                        <li><strong>参观路线：</strong>馆内将设置临时导览路线，避开维护区域</li>
+                        <li><strong>表演安排：</strong>海豚表演、企鹅喂食等表演时间保持不变</li>
+                        <li><strong>安全措施：</strong>维护区域将设置安全围栏和警示标识</li>
+                        <li><strong>噪音影响：</strong>维护期间可能产生轻微噪音，请游客谅解</li>
+                    </ul>
+                </div>
+                
+                <div class="compensation-info">
+                    <h3 class="compensation-title">
+                        <i class="fas fa-gift"></i> 补偿措施
+                    </h3>
+                    
+                    <div class="compensation-item">
+                        <i class="fas fa-ticket-alt compensation-icon"></i>
+                        <span>维护期间购票游客可享受下次参观8折优惠</span>
+                    </div>
+                    
+                    <div class="compensation-item">
+                        <i class="fas fa-clock compensation-icon"></i>
+                        <span>延长其他展区开放时间至18:30</span>
+                    </div>
+                    
+                    <div class="compensation-item">
+                        <i class="fas fa-graduation-cap compensation-icon"></i>
+                        <span>增加免费科普讲座和互动活动场次</span>
+                    </div>
+                    
+                    <div class="compensation-item">
+                        <i class="fas fa-camera compensation-icon"></i>
+                        <span>提供与海洋生物合影的特别优惠活动</span>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3 class="contact-title">
+                        <i class="fas fa-phone"></i> 联系我们
+                    </h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>咨询电话：400-888-8888</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>邮箱：info@aquarium.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>地址：XX市XX区XX路XX号</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p>我们深知维护工作可能给您的参观带来不便，但这是为了确保海洋生物的健康安全和提升整体参观体验的必要措施。感谢您的理解与支持！</p>
+                
+                <p>维护完成后，相关展区将以全新的面貌迎接游客，届时将举办特别活动庆祝重新开放。敬请期待！</p>
+                
+                <p style="text-align: right; margin-top: 30px; color: #666;">
+                    海洋世界水族馆<br>
+                    2025年4月15日
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：XX市XX区XX路XX号</p>
+                    <p>电话：XXX-XXXX-XXXX</p>
+                    <p>邮箱：info@aquarium.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>开放时间</h3>
+                    <p>周一至周日：09:00-17:00</p>
+                    <p>（最后入场时间16:30）</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <a href="#" class="login-btn">登录</a>
+                    <a href="#" class="register-btn">注册</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 海洋世界水族馆 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html> 

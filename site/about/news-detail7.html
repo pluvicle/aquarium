@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春节期间门票优惠活动通知 - 海洋世界水族馆</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .notice-detail {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,95,163,0.1);
+        }
+        
+        .notice-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--ocean-blue);
+        }
+        
+        .notice-title {
+            font-size: 2.2rem;
+            color: var(--ocean-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .notice-meta {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .notice-content {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .festival-banner {
+            background: linear-gradient(135deg, #d32f2f 0%, #f44336 50%, #ff5722 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .festival-banner::before {
+            content: '🏮';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 2rem;
+        }
+        
+        .festival-banner::after {
+            content: '🧨';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+        }
+        
+        .festival-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .festival-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .discount-schedule {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .schedule-title {
+            font-size: 1.3rem;
+            color: #e65100;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .discount-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #ffcc80;
+            position: relative;
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #f44336;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .discount-date {
+            font-weight: 600;
+            color: #e65100;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .discount-details {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .discount-note {
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        .special-activities {
+            background: #f3e5f5;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #9c27b0;
+        }
+        
+        .activities-title {
+            font-size: 1.3rem;
+            color: #7b1fa2;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .activity-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #e1bee7;
+            position: relative;
+        }
+        
+        .activity-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #9c27b0;
+        }
+        
+        .activity-name {
+            font-weight: 600;
+            color: #7b1fa2;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .activity-time {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .activity-desc {
+            color: #333;
+        }
+        
+        .ticket-info {
+            background: #e8f5e8;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .ticket-title {
+            font-size: 1.3rem;
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .ticket-table th,
+        .ticket-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        
+        .ticket-table th {
+            background: #4caf50;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .ticket-table tr:nth-child(even) {
+            background: #f1f8e9;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+        }
+        
+        .discount-price {
+            color: #f44336;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .booking-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #2196f3;
+        }
+        
+        .booking-title {
+            font-size: 1.3rem;
+            color: #1565c0;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .booking-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+        
+        .booking-icon {
+            color: #2196f3;
+            font-size: 1.2rem;
+        }
+        
+        .important-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .important-title {
+            color: #856404;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--ocean-blue) 0%, var(--deep-blue) 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ocean-blue);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+        
+        .back-link:hover {
+            color: var(--deep-blue);
+        }
+        
+        @media (max-width: 768px) {
+            .notice-detail {
+                padding: 20px 15px;
+            }
+            
+            .notice-title {
+                font-size: 1.8rem;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .ticket-table {
+                font-size: 0.9rem;
+            }
+            
+            .ticket-table th,
+            .ticket-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/styles/visit-theme.css">
+    <link rel="stylesheet" href="/styles/editorial.css">
+</head>
+<body class="visit-theme editorial-theme article-theme">
+    <header>
+        <nav class="main-nav" aria-label="网站导航">
+            <div class="container">
+                <div class="logo">
+                    <a href="/index.html">
+                        <img src="/images/logo-fish.PNG" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="/index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="active">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/about/introduction.html">馆内介绍</a></li>
+                            <li><a href="/about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/visit/guide.html">参观指南</a></li>
+                            <li><a href="/visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/ocean/species.html">生物图谱</a></li>
+                            <li><a href="/ocean/encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="/login.html" class="login-btn">登录</a>
+                    <a href="/register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="visit-banner article-banner">
+            <div class="container">
+                <p>通知公告</p>
+            </div>
+        </section>
+
+        <section class="notice-detail fade-in">
+            <a href="news.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                返回新闻列表
+            </a>
+            
+            <div class="notice-header">
+                <h1 class="notice-title">春节期间门票优惠活动通知</h1>
+                <div class="notice-meta">
+                    <i class="fas fa-calendar-alt"></i> 发布时间：2025年2月10日
+                    <span style="margin: 0 10px;">|</span>
+                    <i class="fas fa-eye"></i> 阅读次数：3,456
+                    <span style="margin: 0 10px;">|</span>
+                    <i class="fas fa-fire"></i> 活动热度：🔥🔥🔥🔥🔥
+                </div>
+            </div>
+            
+            <div class="notice-content">
+                <div class="festival-banner">
+                    <div class="festival-title">🐉 龙年新春 海洋盛宴 🐉</div>
+                    <div class="festival-subtitle">与海洋生物共度欢乐春节，享受超值优惠！</div>
+                </div>
+                
+                <p>新春佳节即将到来，海洋世界水族馆特别推出"龙年新春海洋盛宴"主题优惠活动，让您与家人朋友一起在海洋世界中度过一个难忘的春节假期！</p>
+                
+                <div class="discount-schedule">
+                    <h3 class="schedule-title">
+                        <i class="fas fa-tags"></i> 优惠时间安排
+                    </h3>
+                    
+                    <div class="discount-item">
+                        <div class="discount-badge">限时特惠</div>
+                        <div class="discount-date">除夕至初六（2月9日-15日）</div>
+                        <div class="discount-details">• 成人票：原价180元 → <span class="discount-price">120元</span>（6.7折）</div>
+                        <div class="discount-details">• 儿童票：原价90元 → <span class="discount-price">60元</span>（6.7折）</div>
+                        <div class="discount-details">• 家庭套票：原价450元 → <span class="discount-price">300元</span>（2大1小）</div>
+                        <div class="discount-note">* 除夕当天营业时间调整为10:00-16:00</div>
+                    </div>
+                    
+                    <div class="discount-item">
+                        <div class="discount-badge">早鸟优惠</div>
+                        <div class="discount-date">初七至十五（2月16日-24日）</div>
+                        <div class="discount-details">• 成人票：原价180元 → <span class="discount-price">144元</span>（8折）</div>
+                        <div class="discount-details">• 儿童票：原价90元 → <span class="discount-price">72元</span>（8折）</div>
+                        <div class="discount-details">• 学生票：原价120元 → <span class="discount-price">96元</span>（8折）</div>
+                        <div class="discount-note">* 需提前3天预订，现场购票不享受此优惠</div>
+                    </div>
+                    
+                    <div class="discount-item">
+                        <div class="discount-badge">会员专享</div>
+                        <div class="discount-date">整个春节期间（2月9日-24日）</div>
+                        <div class="discount-details">• 会员额外享受9折优惠</div>
+                        <div class="discount-details">• 生日当天免费参观</div>
+                        <div class="discount-details">• 专属VIP通道，免排队</div>
+                        <div class="discount-note">* 需出示有效会员卡</div>
+                    </div>
+                </div>
+                
+                <div class="special-activities">
+                    <h3 class="activities-title">
+                        <i class="fas fa-star"></i> 春节特别活动
+                    </h3>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">🐲</div>
+                        <div class="activity-name">龙年海洋生物寻宝活动</div>
+                        <div class="activity-time">时间：每日10:00-16:00</div>
+                        <div class="activity-desc">在馆内寻找隐藏的龙年元素，集齐所有印章可获得精美纪念品一份</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">🎭</div>
+                        <div class="activity-name">海洋生物新年装扮秀</div>
+                        <div class="activity-time">时间：每日14:00-15:00</div>
+                        <div class="activity-desc">观看海豚、海狮等海洋生物的新年特别表演，感受海洋世界的节日氛围</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">🎨</div>
+                        <div class="activity-name">海洋主题手工制作</div>
+                        <div class="activity-time">时间：每日11:00-12:00, 15:00-16:00</div>
+                        <div class="activity-desc">亲子互动手工活动，制作海洋生物模型和新年装饰品</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">📸</div>
+                        <div class="activity-name">新春海洋摄影大赛</div>
+                        <div class="activity-time">时间：整个活动期间</div>
+                        <div class="activity-desc">拍摄海洋生物照片，参与线上投票，赢取丰厚奖品</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">🍽️</div>
+                        <div class="activity-name">海洋主题年夜饭</div>
+                        <div class="activity-time">时间：除夕夜18:00-20:00</div>
+                        <div class="activity-desc">在海洋餐厅享用特色年夜饭，边用餐边欣赏海洋景观</div>
+                    </div>
+                </div>
+                
+                <div class="ticket-info">
+                    <h3 class="ticket-title">
+                        <i class="fas fa-ticket-alt"></i> 详细票价信息
+                    </h3>
+                    
+                    <table class="ticket-table">
+                        <thead>
+                            <tr>
+                                <th>票种</th>
+                                <th>原价</th>
+                                <th>除夕-初六</th>
+                                <th>初七-十五</th>
+                                <th>备注</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>成人票</td>
+                                <td><span class="original-price">180元</span></td>
+                                <td><span class="discount-price">120元</span></td>
+                                <td><span class="discount-price">144元</span></td>
+                                <td>18-59岁</td>
+                            </tr>
+                            <tr>
+                                <td>儿童票</td>
+                                <td><span class="original-price">90元</span></td>
+                                <td><span class="discount-price">60元</span></td>
+                                <td><span class="discount-price">72元</span></td>
+                                <td>1.2-1.4米</td>
+                            </tr>
+                            <tr>
+                                <td>学生票</td>
+                                <td><span class="original-price">120元</span></td>
+                                <td><span class="discount-price">80元</span></td>
+                                <td><span class="discount-price">96元</span></td>
+                                <td>需学生证</td>
+                            </tr>
+                            <tr>
+                                <td>老人票</td>
+                                <td><span class="original-price">90元</span></td>
+                                <td><span class="discount-price">60元</span></td>
+                                <td><span class="discount-price">72元</span></td>
+                                <td>60岁以上</td>
+                            </tr>
+                            <tr>
+                                <td>家庭套票</td>
+                                <td><span class="original-price">450元</span></td>
+                                <td><span class="discount-price">300元</span></td>
+                                <td><span class="discount-price">360元</span></td>
+                                <td>2大1小</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="booking-info">
+                    <h3 class="booking-title">
+                        <i class="fas fa-calendar-check"></i> 预订须知
+                    </h3>
+                    
+                    <div class="booking-item">
+                        <i class="fas fa-phone booking-icon"></i>
+                        <span>电话预订：400-888-8888（工作时间：9:00-17:00）</span>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <i class="fas fa-globe booking-icon"></i>
+                        <span>官网预订：www.aquarium.com（24小时在线预订）</span>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <i class="fas fa-mobile-alt booking-icon"></i>
+                        <span>微信预订：关注"海洋世界水族馆"公众号</span>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <i class="fas fa-clock booking-icon"></i>
+                        <span>提前预订：建议提前3-7天预订，确保顺利入园</span>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <i class="fas fa-credit-card booking-icon"></i>
+                        <span>支付方式：支持微信、支付宝、银行卡等多种支付方式</span>
+                    </div>
+                </div>
+                
+                <div class="important-notice">
+                    <h3 class="important-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        重要提醒
+                    </h3>
+                    <ul>
+                        <li><strong>开放时间：</strong>春节期间正常开放，除夕当天营业时间调整为10:00-16:00</li>
+                        <li><strong>限流措施：</strong>为确保参观质量，每日限流5000人，建议提前预订</li>
+                        <li><strong>退改政策：</strong>活动期间门票不支持退改，请谨慎购买</li>
+                        <li><strong>证件要求：</strong>学生票、老人票需出示有效证件</li>
+                        <li><strong>天气影响：</strong>如遇恶劣天气，部分户外活动可能取消</li>
+                        <li><strong>防疫要求：</strong>请配合工作人员进行体温检测和健康码查验</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-info">
+                    <h3 class="contact-title">
+                        <i class="fas fa-phone"></i> 联系我们
+                    </h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>咨询电话：400-888-8888</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>邮箱：info@aquarium.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>地址：XX市XX区XX路XX号</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p>海洋世界水族馆全体员工恭祝您新春快乐，龙年大吉！期待与您一起在海洋世界中度过一个温馨、欢乐的春节假期！</p>
+                
+                <p style="text-align: right; margin-top: 30px; color: #666;">
+                    海洋世界水族馆<br>
+                    2025年2月10日
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：XX市XX区XX路XX号</p>
+                    <p>电话：XXX-XXXX-XXXX</p>
+                    <p>邮箱：info@aquarium.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>开放时间</h3>
+                    <p>周一至周日：09:00-17:00</p>
+                    <p>（最后入场时间16:30）</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <a href="#" class="login-btn">登录</a>
+                    <a href="#" class="register-btn">注册</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 海洋世界水族馆 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html> 

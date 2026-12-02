@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生物图谱 - 海洋世界水族馆</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/species.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <header>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <img src="../images/logo-fish.png" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="../index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="../about/introduction.html">馆内介绍</a></li>
+                            <li><a href="../about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="../visit/guide.html">参观指南</a></li>
+                            <li><a href="../visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="active">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="species.html">生物图谱</a></li>
+                            <li><a href="encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="../login.html" class="login-btn">登录</a>
+                    <a href="../register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="species-hero-banner">
+            <div class="species-hero-bg"></div>
+            <div class="species-hero-content">
+                <h1>海洋生物图谱</h1>
+                <div class="species-hero-sub">Marine Biology Encyclopedia</div>
+                <form class="species-search-form" onsubmit="return false;">
+                    <span class="search-icon"><i class="fas fa-fish"></i></span>
+                    <input type="text" id="species-search-input" placeholder="中文名/英文名/学名/位置/种类">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <section class="species-grid">
+            <div class="species-list-container">
+                <div class="species-list">
+                    <a href="species-detail.html?species=blueblotch-butterflyfish" class="species-card-link">
+                        <article class="species-card" data-species-id="blueblotch-butterflyfish" data-category="fish" data-chinese-name="蓝斑蝴蝶鱼" data-english-name="Blueblotch Butterflyfish" data-scientific-name="Chaetodon plebeius" data-location="珊瑚礁之旅">
+                            <div class="species-image"><img src="../images/species/蓝斑蝴蝶鱼.jpg" alt="蓝斑蝴蝶鱼"><div class="overlay-info"><span class="category-tag">鱼类</span><h3>蓝斑蝴蝶鱼</h3><p class="scientific-name">Chaetodon plebeius</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=giant-manta" class="species-card-link large">
+                        <article class="species-card" data-species-id="giant-manta" data-category="fish" data-chinese-name="蝠鲼" data-english-name="Manta Ray" data-scientific-name="Manta" data-location="黑潮之旅">
+                            <div class="species-image"><img src="../images/species/蝠鲼.jpg" alt="蝠鲼"><div class="overlay-info"><span class="category-tag">鱼类</span><h3>蝠鲼</h3><p class="scientific-name">Manta</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=moon-jellyfish" class="species-card-link">
+                        <article class="species-card" data-species-id="moon-jellyfish" data-category="invertebrate" data-chinese-name="海月水母" data-english-name="Jellyfish" data-scientific-name="Medusozoa" data-location="深海之旅">
+                            <div class="species-image"><img src="../images/species/海月水母.jpg" alt="水母"><div class="overlay-info"><span class="category-tag">无脊椎动物</span><h3>海月水母</h3><p class="scientific-name">Aurelia aurita</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=red-lionfish" class="species-card-link">
+                        <article class="species-card" data-species-id="red-lionfish" data-category="fish" data-chinese-name="狮子鱼" data-english-name="Lionfish" data-scientific-name="Pterois" data-location="珊瑚礁之旅">
+                            <div class="species-image"><img src="../images/species/魔鬼簑鮋.jpeg" alt="狮子鱼"><div class="overlay-info"><span class="category-tag">鱼类</span><h3>狮子鱼</h3><p class="scientific-name">Pterois</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=clown-anemonefish" class="species-card-link">
+                        <article class="species-card" data-species-id="clown-anemonefish" data-category="fish" data-chinese-name="小丑鱼" data-english-name="Clownfish" data-scientific-name="Amphiprioninae" data-location="珊瑚礁之旅">
+                            <div class="species-image"><img src="../images/species/小丑海葵鱼.jpg" alt="小丑鱼"><div class="overlay-info"><span class="category-tag">鱼类</span><h3>小丑鱼</h3><p class="scientific-name">Amphiprioninae</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=entemnotrochus-rumphii" class="species-card-link large">
+                        <article class="species-card" data-species-id="entemnotrochus-rumphii" data-category="invertebrate" data-chinese-name="龙宫翁戎螺" data-english-name="Rumphius's slit shell" data-scientific-name="Entemnotrochus rumphii" data-location="深海之旅">
+                            <div class="species-image"><img src="../images/species/龙宫翁戎螺.jpg" alt="龙宫翁戎螺"><div class="overlay-info"><span class="category-tag">无脊椎动物</span><h3>龙宫翁戎螺</h3><p class="scientific-name">Entemnotrochus rumphii</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=longfin-bannerfish" class="species-card-link">
+                        <article class="species-card" data-species-id="longfin-bannerfish" data-category="fish" data-chinese-name="黑白关刀" data-english-name="Heniochus" data-scientific-name="Heniochus acuminatus" data-location="珊瑚礁之旅">
+                            <div class="species-image"><img src="../images/species/黑白关刀.jpg" alt="黑白关刀"><div class="overlay-info"><span class="category-tag">鱼类</span><h3>黑白关刀</h3><p class="scientific-name">Heniochus acuminatus</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=crown-of-thorns-starfish" class="species-card-link">
+                        <article class="species-card" data-species-id="crown-of-thorns-starfish" data-category="invertebrate" data-chinese-name="海星" data-english-name="Starfish" data-scientific-name="Asteroidea" data-location="深海之旅">
+                            <div class="species-image"><img src="../images/species/棘冠海星.jpg" alt="海星"><div class="overlay-info"><span class="category-tag">无脊椎动物</span><h3>海星</h3><p class="scientific-name">Asteroidea</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=green-sea-turtle" class="species-card-link">
+                        <article class="species-card" data-species-id="green-sea-turtle" data-category="reptile" data-chinese-name="海龟" data-english-name="Sea Turtle" data-scientific-name="Chelonioidea" data-location="珊瑚礁之旅">
+                            <div class="species-image"><img src="../images/species/绿海龟.jpg" alt="海龟"><div class="overlay-info"><span class="category-tag">爬行类</span><h3>海龟</h3><p class="scientific-name">Chelonioidea</p></div></div>
+                        </article>
+                    </a>
+                    <a href="species-detail.html?species=snake-sea-cucumber" class="species-card-link">
+                        <article class="species-card" data-species-id="snake-sea-cucumber" data-category="invertebrate" data-chinese-name="海参" data-english-name="Sea Cucumber" data-scientific-name="Holothuroidea" data-location="深海之旅">
+                            <div class="species-image"><img src="../images/species/斑锚参.jpg" alt="海参"><div class="overlay-info"><span class="category-tag">无脊椎动物</span><h3>海参</h3><p class="scientific-name">Holothuroidea</p></div></div>
+                    </article>
+                    </a>
+                    <a href="species-detail.html?species=japanese-chromis" class="species-card-link">
+                        <article class="species-card" data-species-id="japanese-chromis" data-category="fish" data-chinese-name="横带光鳃雀鲷" data-english-name="Damselfish" data-scientific-name="Chromis notata" data-location="珊瑚礁之旅">
+                            <div class="species-image"><img src="../images/species/横带光鳃雀鲷.jpg" alt="横带光鳃雀鲷"><div class="overlay-info"><span class="category-tag">鱼类</span><h3>横带光鳃雀鲷</h3><p class="scientific-name">Chromis notata</p></div></div>
+                    </article>
+                    </a>
+                    <a href="species-detail.html?species=amakusa-jellyfish" class="species-card-link">
+                        <article class="species-card" data-species-id="amakusa-jellyfish" data-category="invertebrate" data-chinese-name="天草水母" data-english-name="Amakusa Jellyfish" data-scientific-name="Sanderia malayensis" data-location="深海之旅">
+                            <div class="species-image"><img src="../images/species/天草水母.jpg" alt="天草水母"><div class="overlay-info"><span class="category-tag">无脊椎动物</span><h3>天草水母</h3><p class="scientific-name">Sanderia malayensis</p></div></div>
+                    </article>
+                    </a>
+                    <a href="species-detail.html?species=cypraea-tigris" class="species-card-link">
+                        <article class="species-card" data-species-id="cypraea-tigris" data-category="invertebrate" data-chinese-name="虎斑贝" data-english-name="Tiger Cowrie" data-scientific-name="Cypraea tigris" data-location="珊瑚礁之旅">
+                            <div class="species-image"><img src="../images/species/虎斑贝.png" alt="虎斑贝"><div class="overlay-info"><span class="category-tag">无脊椎动物</span><h3>虎斑贝</h3><p class="scientific-name">Cypraea tigris</p></div></div>
+                    </article>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：XX市XX区XX路XX号</p>
+                    <p>电话：XXX-XXXX-XXXX</p>
+                    <p>邮箱：info@aquarium.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>开放时间</h3>
+                    <p>周一至周日：09:00-17:00</p>
+                    <p>（最后入场时间16:30）</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 海洋世界水族馆 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .species-hero-banner {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .species-hero-banner:hover .species-hero-bg {
+            transform: scale(1.03);
+        }
+        .species-hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 20, 40, 0.4), rgba(0, 20, 40, 0.45)), url('../images/coral-reef-banner.png') center center/cover no-repeat;
+            z-index: 1;
+            transition: transform 0.4s ease;
+        }
+        .species-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .species-hero-content h1 {
+            font-size: 3.2em;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.2em;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+        .species-hero-sub {
+            font-size: 1.6em;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            opacity: 0.92;
+            margin-bottom: 1.6em;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .species-search-form {
+            display: flex;
+            align-items: center;
+            width: 60%;
+            max-width: 520px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 40, 70, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .species-search-form input {
+            flex: 1;
+            border: none;
+            font-size: 1.1em;
+            padding: 16px 12px 16px 38px;
+            outline: none;
+            background: transparent;
+        }
+        .species-search-form button {
+            background: #009fe8;
+            color: #fff;
+            border: none;
+            padding: 0 22px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .species-search-form button:hover {
+            background: #005fa3;
+        }
+        .species-search-form .search-icon {
+            position: absolute;
+            left: 16px;
+            color: #009fe8;
+            font-size: 1.2em;
+            z-index: 3;
+        }
+        .species-search-form {
+            position: relative;
+        }
+        @media (max-width: 700px) {
+            .species-hero-content h1 { font-size: 2em; }
+            .species-hero-sub { font-size: 1em; }
+            .species-search-form { width: 98%; }
+        }
+        /* 下方宫格区样式优化 */
+        .species-grid {
+            padding: 2px;
+            background: #000;
+        }
+        .species-list-container {
+            width: 100%;
+        }
+        .species-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            grid-auto-flow: dense;
+        }
+        .species-card {
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: none;
+            position: relative;
+            background-color: #000;
+            aspect-ratio: 4 / 3;
+        }
+        
+        .species-card.large, .species-card-link.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .species-image {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .species-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .species-card:hover .species-image img {
+            transform: scale(1.05);
+        }
+
+        .overlay-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            color: #fff;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 20%, transparent 100%);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+        .species-card:hover .overlay-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-tag {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            background: none;
+            padding: 0;
+            color: #fff;
+            position: static;
+            border-radius: 0;
+        }
+        
+        .overlay-info h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        .overlay-info .scientific-name {
+            font-size: 0.9rem;
+            color: #fff;
+            opacity: 0.7;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .species-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .species-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .species-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .species-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .species-card-link.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('species-search-input');
+            const speciesCards = document.querySelectorAll('.species-card');
+
+            searchInput.addEventListener('input', function () {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+
+                speciesCards.forEach(card => {
+                    const link = card.closest('.species-card-link');
+                    if (!link) return;
+
+                    const chineseName = card.dataset.chineseName || '';
+                    const englishName = card.dataset.englishName || '';
+                    const scientificName = card.dataset.scientificName || '';
+                    const location = card.dataset.location || '';
+                    const category = card.querySelector('.category-tag').textContent || '';
+
+                    const searchableText = [
+                        chineseName,
+                        englishName,
+                        scientificName,
+                        location,
+                        category
+                    ].join(' ').toLowerCase();
+
+                    if (searchableText.includes(searchTerm)) {
+                        link.style.display = 'block';
+                    } else {
+                        link.style.display = 'none';
+                    }
+                });
+            });
+
+            // Scroll animation for species cards
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const links = document.querySelectorAll('.species-card-link');
+            links.forEach((link, index) => {
+                link.style.transitionDelay = `${index * 50}ms`;
+                observer.observe(link);
+            });
+        });
+    </script>
+</body>
+</html> 

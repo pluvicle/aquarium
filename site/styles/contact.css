@@ -1,0 +1,138 @@
+/* 页面横幅样式 */
+.page-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../images/banner-contact.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.page-banner h1 {
+    font-size: 2.5em;
+    margin: 0 0 20px;
+}
+
+.page-banner p {
+    font-size: 1.2em;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 联系信息卡片样式 */
+.contact-info {
+    padding: 60px 0;
+    background: #f8f9fa;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.info-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-card i {
+    font-size: 2.5em;
+    color: #0066cc;
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    margin: 0 0 15px;
+    color: #333;
+}
+
+.info-card p {
+    margin: 5px 0;
+    color: #666;
+}
+
+/* 留言表单样式 */
+.contact-form {
+    padding: 60px 0;
+}
+
+.contact-form h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.message-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    background: #0066cc;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #0052a3;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+
+    .message-form {
+        margin: 0 20px;
+    }
+} 

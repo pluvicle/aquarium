@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态新闻 - 海洋世界水族馆</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/visit-theme.css">
+    <link rel="stylesheet" href="/styles/editorial.css">
+</head>
+<body class="visit-theme deep-sea-nav editorial-theme news-theme">
+    <header>
+        <nav class="main-nav" aria-label="网站导航">
+            <div class="container">
+                <div class="logo">
+                    <a href="/index.html">
+                        <img src="/images/logo-fish.PNG" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="/index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="active">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/about/introduction.html">馆内介绍</a></li>
+                            <li><a href="/about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/visit/guide.html">参观指南</a></li>
+                            <li><a href="/visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/ocean/species.html">生物图谱</a></li>
+                            <li><a href="/ocean/encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="/login.html" class="login-btn">登录</a>
+                    <a href="/register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="visit-banner">
+            <div class="container">
+                <h1>动态新闻</h1>
+            </div>
+        </section>
+        <section class="news-categories">
+            <div class="container">
+                <ul class="category-list">
+                    <li><button type="button" data-category="all" aria-pressed="true">全部新闻</button></li>
+                    <li><button type="button" data-category="活动资讯" aria-pressed="false">活动资讯</button></li>
+                    <li><button type="button" data-category="展览信息" aria-pressed="false">展览信息</button></li>
+                    <li><button type="button" data-category="科普教育" aria-pressed="false">科普教育</button></li>
+                    <li><button type="button" data-category="通知公告" aria-pressed="false">通知公告</button></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="news-content">
+            <div class="container">
+                <div class="news-list-outer">
+                    <ul class="news-list-table">
+                        <!-- 夜宿水族馆活动 -->
+                        <li class="news-row" data-category="活动资讯" data-index="1">
+                            <a href="news-detail1.html" class="news-title"><i class="fas fa-angle-right"></i> 夜宿水族馆活动火热报名中</a>
+                            <span class="news-date">2025-05-01</span>
+                        </li>
+                        <!-- 五一假期公告 -->
+                        <li class="news-row" data-category="通知公告" id="notice1" data-index="2">
+                            <a href="news-detail5.html" class="news-title"><i class="fas fa-angle-right"></i> 五一假期开放时间调整通知</a>
+                            <span class="news-date">2025-05-01</span>
+                        </li>
+                        <!-- 企鹅宝宝新闻 -->
+                        <li class="news-row" data-category="活动资讯" data-index="3">
+                            <a href="news-detail2.html" class="news-title"><i class="fas fa-angle-right"></i> 极地企鹅宝宝集体亮相</a>
+                            <span class="news-date">2025-04-12</span>
+                        </li>
+                        <!-- 展区维护公告 -->
+                        <li class="news-row" data-category="通知公告" id="notice2" data-index="4">
+                            <a href="news-detail6.html" class="news-title"><i class="fas fa-angle-right"></i> 水族馆部分展区临时维护公告</a>
+                            <span class="news-date">2025-04-15</span>
+                        </li>
+                        <!-- 环保主题展新闻 -->
+                        <li class="news-row" data-category="科普教育" data-index="5">
+                            <a href="news-detail3.html" class="news-title"><i class="fas fa-angle-right"></i> 海洋环保主题展圆满落幕</a>
+                            <span class="news-date">2025-03-05</span>
+                        </li>
+                        <!-- 海蛞蝓新闻 -->
+                        <li class="news-row" data-category="展览信息" data-index="6">
+                            <a href="news-detail4.html" class="news-title"><i class="fas fa-angle-right"></i> 新生物：威廉多彩海蛞蝓</a>
+                            <span class="news-date">2025-01-18</span>
+                        </li>
+                        <li class="news-row" data-category="通知公告">
+                            <a href="news-detail7.html" class="news-title"><i class="fas fa-angle-right"></i> 春节期间门票优惠活动通知</a>
+                            <span class="news-date">2025-02-10</span>
+                        </li>
+                    </ul>
+                </div>
+                <p class="news-empty" role="status" hidden>此分类暂无动态。</p>
+        </div>
+    </section>
+
+    <!-- 订阅区域 -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>订阅我们的新闻</h2>
+                <p>及时获取海洋世界的最新动态和精彩活动信息</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="请输入您的邮箱地址">
+                    <button type="submit">订阅 <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>地址：XX市XX区XX路XX号</p>
+                <p>电话：XXX-XXXX-XXXX</p>
+                <p>邮箱：info@aquarium.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>开放时间</h3>
+                <p>周一至周日：09:00-17:00</p>
+                <p>（最后入场时间16:30）</p>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 海洋世界水族馆 版权所有</p>
+        </div>
+    </div>
+</footer>
+    <script src="/js/news-filter.js" defer></script>
+</body>
+</html> 

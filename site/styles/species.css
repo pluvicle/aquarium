@@ -1,0 +1,274 @@
+/* 页面横幅样式 */
+.page-banner {
+    height: 45px;
+    min-height: 45px;
+    max-height: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/banner-species.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: center;
+    padding: 0;
+}
+
+.page-banner h1 {
+    font-size: 2.5em;
+    margin: 0 0 20px;
+}
+
+.page-banner p {
+    font-size: 1.2em;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 筛选区域样式 */
+.species-filter {
+    background: #f8f9fa;
+    padding: 30px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 1em;
+}
+
+.search-box button {
+    background: #0066cc;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-box button:hover {
+    background: #0052a3;
+}
+
+.category-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 2px solid #0066cc;
+    border-radius: 20px;
+    background: none;
+    color: #0066cc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #0066cc;
+    color: #fff;
+}
+
+/* 生物卡片网格样式 */
+.species-grid {
+    padding: 60px 0;
+}
+
+.species-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.species-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.species-card:hover {
+    transform: translateY(-5px);
+}
+
+.species-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.species-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 102, 204, 0.9);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9em;
+}
+
+.species-info {
+    padding: 20px;
+}
+
+.species-info h3 {
+    margin: 0 0 5px;
+    color: #333;
+    font-size: 1.4em;
+}
+
+.scientific-name {
+    color: #666;
+    font-style: italic;
+    margin: 0 0 15px;
+}
+
+.species-details {
+    margin: 15px 0;
+}
+
+.species-details p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.learn-more {
+    display: inline-block;
+    background: #0066cc;
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.learn-more:hover {
+    background: #0052a3;
+}
+
+/* 加载更多按钮 */
+.load-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.load-more-btn {
+    background: none;
+    border: 2px solid #0066cc;
+    color: #0066cc;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+    background: #0066cc;
+    color: #fff;
+}
+
+.load-more-btn i {
+    margin-left: 5px;
+}
+
+/* 趣味知识区域样式 */
+.species-facts {
+    background: #f8f9fa;
+    padding: 60px 0;
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.fact-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.fact-card i {
+    font-size: 2.5em;
+    color: #0066cc;
+    margin-bottom: 20px;
+}
+
+.fact-card h3 {
+    margin: 0 0 15px;
+    color: #333;
+}
+
+.fact-card p {
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .filter-options {
+        padding: 0 20px;
+    }
+
+    .category-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+        flex: 0 0 auto;
+    }
+
+    .species-list {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+
+    .facts-grid {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+} 

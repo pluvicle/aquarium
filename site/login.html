@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · 海洋世界水族馆</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/visit-theme.css">
+    <link rel="stylesheet" href="/styles/account.css">
+</head>
+<body class="visit-theme account-theme deep-sea-nav">
+    <header>
+        <nav class="main-nav" aria-label="网站导航">
+            <div class="container">
+                <div class="logo">
+                    <a href="/index.html">
+                        <img src="/images/logo-fish.PNG" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="/index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/about/introduction.html">馆内介绍</a></li>
+                            <li><a href="/about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/visit/guide.html">参观指南</a></li>
+                            <li><a href="/visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/ocean/species.html">生物图谱</a></li>
+                            <li><a href="/ocean/encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="/login.html" aria-current="page" class="login-btn">登录</a>
+                    <a href="/register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="account-main">
+        <div class="account-shell container">
+            <section class="account-panel" aria-labelledby="account-title">
+                <h1 id="account-title">登录</h1>
+                <p class="account-intro">登录后继续预约，随时查看参观记录。</p>
+                <form class="account-form" method="post" data-account="login">
+                    <div class="account-field">
+                        <label for="username">用户名</label>
+                        <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="30" required>
+                    </div>
+                    <div class="account-field">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" name="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+                    </div>
+                    <p class="account-error" role="alert" data-account-error></p>
+                    <button class="visit-action" type="submit">登录</button>
+                </form>
+                <p class="login-link account-switch">
+                    没有账号？<a href="/register.html">去注册</a>
+                </p>
+            </section>
+        </div>
+    </main>
+    <script src="/js/account.js" defer></script>
+</body>
+</html>

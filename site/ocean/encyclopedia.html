@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋百科 - 海洋世界水族馆</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/guide.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* 卡片行样式 */
+        .article-cards-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* 小卡片样式 */
+        .article-card-small {
+            width: 300px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .article-card-small:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #007bff;
+        }
+
+        .card-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .article-card-small:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        .card-excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            background: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        #articleContent {
+            padding: 40px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .article-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .article-header .article-meta {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .article-body {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .article-body h2 {
+            color: #007bff;
+            margin: 30px 0 15px 0;
+            font-size: 22px;
+        }
+
+        .article-body h3 {
+            color: #333;
+            margin: 25px 0 12px 0;
+            font-size: 18px;
+        }
+
+        .article-body p {
+            margin-bottom: 15px;
+        }
+
+        .article-body ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .article-body li {
+            margin-bottom: 8px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .article-cards-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .article-card-small {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+            
+            #articleContent {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/styles/visit-theme.css">
+    <link rel="stylesheet" href="/styles/editorial.css">
+</head>
+<body class="visit-theme deep-sea-nav editorial-theme encyclopedia-theme">
+    <header>
+        <nav class="main-nav" aria-label="网站导航">
+            <div class="container">
+                <div class="logo">
+                    <a href="/index.html">
+                        <img src="/images/logo-fish.PNG" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="/index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/about/introduction.html">馆内介绍</a></li>
+                            <li><a href="/about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/visit/guide.html">参观指南</a></li>
+                            <li><a href="/visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="active">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/ocean/species.html">生物图谱</a></li>
+                            <li><a href="/ocean/encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="/login.html" class="login-btn">登录</a>
+                    <a href="/register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="visit-banner">
+            <div class="container">
+                <h1>海洋百科</h1>
+            </div>
+        </section>
+        <section class="knowledge-categories">
+            <div class="container">
+                <h2>海洋知识分类</h2>
+                 <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-water"></i>
+                        <h3>海洋环境</h3>
+                        <p>了解海洋生态系统和环境保护</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-fish"></i>
+                        <h3>海洋生物</h3>
+                        <p>探索海洋生物的多样性</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-temperature-high"></i>
+                        <h3>气候变化</h3>
+                        <p>气候变化对海洋的影响</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-recycle"></i>
+                        <h3>环保行动</h3>
+                        <p>保护海洋的具体措施</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-articles-section white-panel">
+            <div class="container">
+                <h2>精选文章</h2>
+                <div class="article-cards-row">
+                    <div class="article-card-small" onclick="showArticleContent('coral-reef')">
+                        <div class="card-image">
+                            <img src="../images/encyclopedia/coral-reef.jpg" alt="珊瑚礁生态系统">
+                        </div>
+                        <div class="card-content">
+                            <h3>珊瑚礁生态系统面临的挑战</h3>
+                            <p class="card-excerpt">珊瑚礁是地球上最丰富的生态系统之一，但目前正面临着严重的威胁...</p>
+                            <div class="card-meta">
+                                <span><i class="far fa-calendar"></i> 2025-03-15</span>
+                                <span><i class="far fa-eye"></i> 2,345</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card-small" onclick="showArticleContent('plastic-pollution')">
+                        <div class="card-image">
+                            <img src="../images/encyclopedia/plastic-pollution.jpg" alt="海洋塑料污染">
+                        </div>
+                        <div class="card-content">
+                            <h3>海洋塑料污染的现状与解决方案</h3>
+                            <p class="card-excerpt">每年有数百万吨塑料垃圾进入海洋，对海洋生态系统造成严重危害...</p>
+                            <div class="card-meta">
+                                <span><i class="far fa-calendar"></i> 2025-03-10</span>
+                                <span><i class="far fa-eye"></i> 1,892</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card-small" onclick="showArticleContent('deep-sea')">
+                        <div class="card-image">
+                            <img src="../images/encyclopedia/deep-sea.jpg" alt="深海探索">
+                        </div>
+                        <div class="card-content">
+                            <h3>深海探索：未知的海洋世界</h3>
+                            <p class="card-excerpt">深海是地球上最后的未知领域之一，科学家们不断发现新的物种...</p>
+                            <div class="card-meta">
+                                <span><i class="far fa-calendar"></i> 2025-03-05</span>
+                                <span><i class="far fa-eye"></i> 2,156</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文章内容模态框 -->
+                <div id="articleModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeArticleModal()">&times;</span>
+                        <div id="articleContent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="qa-section white-panel">
+            <div class="container">
+                <h2>海洋知识问答</h2>
+                <div class="qa-container">
+                    <div class="qa-card">
+                        <div class="question">
+                            <h3>为什么海水是咸的？</h3>
+                            <button class="toggle-answer"><i class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="answer">
+                            <p>海水的咸味主要来自溶解在水中的各种矿物质，特别是氯化钠（食盐）。</p>
+                        </div>
+                    </div>
+
+                    <div class="qa-card">
+                        <div class="question">
+                            <h3>海洋中最大的生物是什么？</h3>
+                            <button class="toggle-answer"><i class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="answer">
+                            <p>蓝鲸是地球上现存最大的生物，体长可达30米，体重超过170吨。</p>
+                        </div>
+                    </div>
+
+                    <div class="qa-card">
+                        <div class="question">
+                            <h3>海洋占地球表面积的多少？</h3>
+                            <button class="toggle-answer"><i class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="answer">
+                            <p>海洋占据了地球表面积的约71%。</p>
+                        </div>
+                    </div>
+
+                    <div class="qa-card">
+                        <div class="question">
+                            <h3>海洋中最深的地方是哪里？</h3>
+                            <button class="toggle-answer"><i class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="answer">
+                            <p>马里亚纳海沟是地球上海洋最深的地方，最深处"挑战者深渊"约为11,000米。</p>
+                        </div>
+                    </div>
+
+                    <div class="qa-card">
+                        <div class="question">
+                            <h3>珊瑚是动物还是植物？</h3>
+                            <button class="toggle-answer"><i class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="answer">
+                            <p>珊瑚其实是一种动物，属于腔肠动物门，常与共生藻类一起生活。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：XX市XX区XX路XX号</p>
+                    <p>电话：XXX-XXXX-XXXX</p>
+                    <p>邮箱：info@aquarium.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>开放时间</h3>
+                    <p>周一至周日：09:00-17:00</p>
+                    <p>（最后入场时间16:30）</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 海洋世界水族馆 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 文章内容数据
+        const articles = {
+            'coral-reef': {
+                title: '珊瑚礁生态系统面临的挑战',
+                date: '2025-03-15',
+                views: '2,345',
+                content: `
+                    <div class="article-header">
+                        <h1><i class="fas fa-water"></i> 珊瑚礁生态系统面临的挑战</h1>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 2025-03-15</span>
+                            <span><i class="far fa-eye"></i> 2,345 次阅读</span>
+                        </div>
+                    </div>
+                    <div class="article-body">
+                        <p>珊瑚礁被誉为"海洋中的热带雨林"，是地球上生物多样性最丰富的生态系统之一。然而，这些美丽的生态系统正面临着前所未有的严峻挑战。</p>
+                        
+                        <h2>1. 气候变化与珊瑚白化</h2>
+                        <p>全球气候变暖导致海水温度上升，这是珊瑚礁面临的最大威胁。当水温过高时，珊瑚会排出体内的共生藻类（虫黄藻），导致其骨骼变白，这一现象被称为"珊瑚白化"。如果高温持续，珊瑚将因失去主要的能量来源而死亡。</p>
+                        <p>近年来，全球珊瑚白化事件频发，许多著名的珊瑚礁如大堡礁已经遭受了严重的破坏。科学家预测，如果温室气体排放继续增加，到2050年，全球90%的珊瑚礁可能面临灭绝的风险。</p>
+
+                        <h2>2. 海洋酸化</h2>
+                        <p>大气中二氧化碳（CO₂）浓度的增加不仅导致全球变暖，还使海水酸化。海洋吸收了约四分之一的人为CO₂，这改变了海水的化学成分，降低了碳酸钙的饱和度。</p>
+                        <p>珊瑚和许多其他海洋生物需要碳酸钙来构建它们的骨骼和外壳，海水酸化使其骨骼生长变得困难，甚至可能溶解现有的骨骼。这种影响不仅限于珊瑚，还包括贝类、海星等众多海洋生物。</p>
+
+                        <h2>3. 污染问题</h2>
+                        <p>陆地上的污染，如农业径流中的化肥和杀虫剂、未经处理的污水以及工业废物，都会流入海洋。这些污染物会促进藻类过度生长，与珊瑚争夺阳光和空间，甚至直接毒害珊瑚。</p>
+                        <p>塑料污染也是一个严重问题，塑料垃圾会缠绕和窒息珊瑚。微塑料还会被珊瑚误食，影响其消化系统。此外，防晒霜中的化学物质（如氧苯酮）也被证明对珊瑚有害。</p>
+
+                        <h2>4. 过度捕捞和破坏性捕鱼</h2>
+                        <p>过度捕捞会破坏珊瑚礁生态系统的微妙平衡。例如，以藻类为食的鱼类被过度捕捞后，藻类会疯长并覆盖珊瑚。使用炸药或氰化物等破坏性捕鱼方法会直接摧毁珊瑚礁结构。</p>
+                        <p>这些活动对生态系统造成长期甚至是永久性的损害，影响珊瑚礁的恢复能力。</p>
+
+                        <h2>5. 旅游业的压力</h2>
+                        <p>虽然旅游业可以为保护工作提供资金，但不受管理的旅游活动也会对珊瑚礁造成破坏。游客可能会踩踏、触摸珊瑚，船只的锚也可能砸坏珊瑚礁。</p>
+                        <p>为了可持续旅游，许多地区已经建立了海洋保护区，并制定了严格的游客行为准则。</p>
+
+                        <h2>保护措施与希望</h2>
+                        <p>尽管面临诸多挑战，但人类正在采取积极的保护措施：</p>
+                        <ul>
+                            <li>建立海洋保护区网络</li>
+                            <li>推广可持续渔业实践</li>
+                            <li>减少碳排放和塑料使用</li>
+                            <li>珊瑚礁修复和人工培育</li>
+                            <li>公众教育和意识提升</li>
+                        </ul>
+                        <p>通过全球合作和持续努力，我们仍然有希望保护和恢复这些珍贵的海洋生态系统。</p>
+                    </div>
+                `
+            },
+            'plastic-pollution': {
+                title: '海洋塑料污染的现状与解决方案',
+                date: '2025-03-10',
+                views: '1,892',
+                content: `
+                    <div class="article-header">
+                        <h1><i class="fas fa-recycle"></i> 海洋塑料污染的现状与解决方案</h1>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 2025-03-10</span>
+                            <span><i class="far fa-eye"></i> 1,892 次阅读</span>
+                        </div>
+                    </div>
+                    <div class="article-body">
+                        <p>海洋塑料污染已成为全球最严峻的环境问题之一。每年有数百万吨的塑料垃圾进入海洋，它们不仅破坏了海洋的美景，还对海洋生物和人类健康构成了严重威胁。</p>
+                        
+                        <h2>现状：一个塑料的海洋</h2>
+                        <p>据估计，海洋中已存在超过1.5亿吨塑料。这些塑料垃圾来源广泛，包括陆地上的废弃物、渔业活动产生的废弃渔网（被称为"幽灵渔具"）以及工业排放。</p>
+                        <p>塑料垃圾在海洋中会分解成微小的塑料颗粒（微塑料），这些微塑料几乎无处不在，从北极的冰层到马里亚纳海沟的最深处都能找到它们的踪迹。</p>
+                        <p>海洋生物常常将塑料误认为食物，导致消化道堵塞、营养不良甚至死亡。大型动物如海龟、海鸟和海洋哺乳动物也常常被塑料袋、绳索等垃圾缠绕，导致受伤、窒息或溺水。</p>
+
+                        <h2>塑料污染的危害</h2>
+                        <h3>对海洋生物的影响</h3>
+                        <p>塑料污染对海洋生物的影响是多方面的：</p>
+                        <ul>
+                            <li><strong>误食：</strong>海洋生物将塑料误认为食物，导致消化道堵塞</li>
+                            <li><strong>缠绕：</strong>塑料垃圾缠绕海洋动物，限制其活动能力</li>
+                            <li><strong>化学污染：</strong>塑料中的添加剂和吸附的污染物进入食物链</li>
+                            <li><strong>栖息地破坏：</strong>塑料垃圾覆盖海底，破坏海洋生态系统</li>
+                        </ul>
+
+                        <h3>对人类的影响</h3>
+                        <p>通过食物链，微塑料最终可能进入人体。虽然具体影响仍在研究中，但塑料中的化学物质可能对人体健康造成潜在风险。</p>
+
+                        <h2>解决方案：多管齐下</h2>
+                        <h3>1. 减少源头</h3>
+                        <p>这是最根本的解决方案。通过减少一次性塑料产品（如塑料袋、吸管、餐具）的使用，并推广可重复使用或可生物降解的替代品。</p>
+                        <p>许多国家和地区已经出台了禁塑令，限制一次性塑料产品的使用。</p>
+
+                        <h3>2. 改善废物管理</h3>
+                        <p>加强全球范围内的垃圾回收和处理系统，防止塑料垃圾从陆地泄漏到海洋中。这包括：</p>
+                        <ul>
+                            <li>建立完善的垃圾分类体系</li>
+                            <li>提高垃圾回收率</li>
+                            <li>改善垃圾处理设施</li>
+                            <li>加强河流和海岸线的垃圾拦截</li>
+                        </ul>
+
+                        <h3>3. 技术创新</h3>
+                        <p>开发和投资于清理海洋塑料的技术，如海洋清理阵列（The Ocean Cleanup）等项目，同时研发更环保的材料来替代传统塑料。</p>
+                        <p>生物降解塑料、可食用包装等新型材料正在快速发展。</p>
+
+                        <h3>4. 政策与法规</h3>
+                        <p>政府可以出台禁塑令、生产者责任延伸制度等政策，鼓励企业和个人减少塑料足迹。国际合作也至关重要，因为海洋污染是跨国界的问题。</p>
+
+                        <h3>5. 公众教育与参与</h3>
+                        <p>提高公众对海洋塑料污染问题的认识，鼓励人们参与海滩清理活动，并选择可持续的生活方式。</p>
+                        <p>每个人都可以通过以下方式贡献力量：</p>
+                        <ul>
+                            <li>使用可重复使用的购物袋和水瓶</li>
+                            <li>选择无包装或少包装的产品</li>
+                            <li>参与海滩清理活动</li>
+                            <li>支持环保组织和倡议</li>
+                        </ul>
+
+                        <h2>未来展望</h2>
+                        <p>虽然海洋塑料污染是一个严峻的挑战，但通过全球合作和持续努力，我们仍然有希望解决这个问题。技术创新、政策支持和公众参与的结合将为海洋保护带来新的希望。</p>
+                        <p>保护海洋，就是保护我们自己的未来。让我们从今天开始，为清洁的海洋贡献一份力量。</p>
+                    </div>
+                `
+            },
+            'deep-sea': {
+                title: '深海探索：未知的海洋世界',
+                date: '2025-03-05',
+                views: '2,156',
+                content: `
+                    <div class="article-header">
+                        <h1><i class="fas fa-robot"></i> 深海探索：未知的海洋世界</h1>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 2025-03-05</span>
+                            <span><i class="far fa-eye"></i> 2,156 次阅读</span>
+                        </div>
+                    </div>
+                    <div class="article-body">
+                        <p>深海，指水深200米以下的海洋区域，是地球上最大、最神秘的栖息地。这里的环境极端：没有阳光、压力巨大、温度极低。尽管条件恶劣，深海却孕育着无数奇特的生命形式。</p>
+                        
+                        <h2>深海的奇特生物</h2>
+                        <p>由于没有阳光，深海生物演化出了独特的生存策略。许多生物能够自身发光（生物发光），用于捕食、交流或防御。例如，琵琶鱼（又称鮟鱇鱼）头顶上有一个发光的"钓竿"来引诱猎物。</p>
+                        <p>这里的生物形态各异，从巨大的皇带鱼到长相奇特的"水滴鱼"，都展现了生命为适应极端环境而产生的惊人创造力。</p>
+                        <p>深海生物的特点包括：</p>
+                        <ul>
+                            <li><strong>生物发光：</strong>约90%的深海生物具有发光能力</li>
+                            <li><strong>巨大化：</strong>许多深海生物体型巨大，如巨型鱿鱼</li>
+                            <li><strong>特殊适应：</strong>如透明的身体、巨大的眼睛等</li>
+                            <li><strong>缓慢代谢：</strong>适应食物稀缺的环境</li>
+                        </ul>
+
+                        <h2>热液喷口与冷泉</h2>
+                        <p>在20世纪70年代之前，科学家们认为所有生命最终都依赖于太阳能。然而，深海热液喷口的发现彻底改变了这一看法。</p>
+                        <p>在这些从地壳喷出富含矿物质的热水区域，存在着不依赖阳光的完整生态系统。这里的生命（如巨型管虫）通过"化能合成"作用，利用化学物质而非光能来生产能量。</p>
+                        <p>这表明生命可以在地球上最极端的环境中存在，也为在其他星球上寻找生命提供了新的思路。</p>
+
+                        <h3>热液喷口生态系统</h3>
+                        <p>热液喷口周围形成了独特的生态系统，包括：</p>
+                        <ul>
+                            <li><strong>巨型管虫：</strong>可长达2米，体内有共生细菌</li>
+                            <li><strong>热液虾：</strong>具有特殊的感光器官</li>
+                            <li><strong>热液蟹：</strong>适应高温环境</li>
+                            <li><strong>热液贝类：</strong>与化能合成细菌共生</li>
+                        </ul>
+
+                        <h2>探索的挑战与未来</h2>
+                        <p>深海探索的技术要求极高。科学家需要借助载人潜水器（HOV）、遥控潜水器（ROV）和自主水下航行器（AUV）等高科技设备来研究这个黑暗的世界。</p>
+                        <p>尽管我们已经取得了一些惊人的发现，但据估计，人类探索过的深海区域还不到5%。</p>
+
+                        <h3>探索技术</h3>
+                        <ul>
+                            <li><strong>载人潜水器：</strong>如"蛟龙号"，可载人下潜到7000米深度</li>
+                            <li><strong>遥控潜水器：</strong>如ROV，可进行长时间作业</li>
+                            <li><strong>自主水下航行器：</strong>可自主执行任务</li>
+                            <li><strong>声呐技术：</strong>用于海底地形测绘</li>
+                        </ul>
+
+                        <h3>未来展望</h3>
+                        <p>未来的深海探索将继续揭示新的物种、生态系统和地质过程。然而，随着深海采矿等商业活动的兴起，保护这个脆弱而宝贵的未知世界也变得愈发重要。</p>
+                        <p>深海探索不仅有助于我们了解地球的历史和生命的起源，还可能为医学、材料科学等领域带来新的发现。</p>
+
+                        <h2>保护深海生态系统</h2>
+                        <p>随着人类活动向深海扩展，保护深海生态系统变得日益重要。这包括：</p>
+                        <ul>
+                            <li>建立深海保护区</li>
+                            <li>规范深海采矿活动</li>
+                            <li>减少深海污染</li>
+                            <li>加强国际合作</li>
+                        </ul>
+                        <p>深海是地球上最后的未知领域，我们有责任在探索的同时保护好这个神秘而美丽的世界。</p>
+                    </div>
+                `
+            }
+        };
+
+        // 显示文章内容
+        function showArticleContent(articleId) {
+            const article = articles[articleId];
+            if (article) {
+                document.getElementById('articleContent').innerHTML = article.content;
+                document.getElementById('articleModal').style.display = 'block';
+                document.body.style.overflow = 'hidden'; // 防止背景滚动
+            }
+        }
+
+        // 关闭模态框
+        function closeArticleModal() {
+            document.getElementById('articleModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // 恢复背景滚动
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('articleModal');
+            if (event.target === modal) {
+                closeArticleModal();
+            }
+        }
+
+        // 问答卡片交互
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.toggle-answer');
+            
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const qaCard = button.closest('.qa-card');
+                    const answer = qaCard.querySelector('.answer');
+                    const icon = button.querySelector('i');
+                    
+                    // 切换回答的显示状态
+                    answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                    
+                    // 切换图标
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                    
+                    // 切换卡片的激活状态
+                    qaCard.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+    <style>
+        .featured-articles-section.white-panel,
+        .qa-section.white-panel {
+            max-width: 1200px;
+            margin-top: 40px;
+        }
+
+        .knowledge-categories .tips-grid {
+            grid-template-columns: repeat(4, 1fr);
+            max-width: none;
+        }
+
+        .article-full-content .article-item {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 95, 163, 0.08);
+            margin-bottom: 40px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .article-full-content .article-image-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+        }
+        .article-full-content .article-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .article-full-content .article-item:hover img {
+            transform: scale(1.05);
+        }
+        .article-full-content .article-text-content {
+            padding: 30px 40px;
+        }
+        .article-full-content h2 {
+            font-size: 1.8rem;
+            color: var(--ocean-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .article-full-content .article-intro {
+            font-size: 1.1rem;
+            color: #555;
+            font-style: italic;
+            border-left: 4px solid var(--coral-blue);
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+        .article-full-content h4 {
+            font-size: 1.3rem;
+            color: var(--deep-blue);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .article-full-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 15px;
+        }
+        .article-full-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .article-full-content ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .article-full-content ul li::before {
+            content: '🐠';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--ocean-blue);
+        }
+        @media (max-width: 768px) {
+            .article-full-content .article-text-content {
+                padding: 25px 20px;
+            }
+            .article-full-content .article-image-container {
+                height: 250px;
+            }
+            .article-full-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .qa-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .qa-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            padding: 20px;
+            transition: background-color 0.3s;
+        }
+        .qa-card.active {
+            background-color: #f0f8ff;
+        }
+
+        .question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .question h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .toggle-answer {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #4A90E2;
+            cursor: pointer;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eef2f5;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 992px) {
+            .knowledge-categories .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</body>
+</html> 

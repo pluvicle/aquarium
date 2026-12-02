@@ -1,0 +1,132 @@
+body {
+    background-color: #F6FCFF;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+    padding-top: 70px; /* To offset fixed navbar */
+}
+
+main > section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+main h2 {
+    text-align: center;
+    color: #4A90E2;
+    font-weight: 500;
+    font-size: 2em;
+    margin-bottom: 40px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.white-panel {
+    background-color: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 40px -10px rgba(0, 100, 150, 0.1);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Ticket Cards --- */
+.ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.ticket-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #eef2f5;
+    transition: all 0.3s ease;
+}
+.ticket-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 100, 150, 0.1);
+}
+.ticket-type { padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid #eef2f5; }
+.ticket-type h3 { font-size: 1.4em; margin: 0 0 10px 0; color: #333; }
+.price { font-size: 1.8em; font-weight: 600; color: #4A90E2; }
+.ticket-details { list-style: none; padding: 0; margin: 15px 0; color: #666; }
+.ticket-details li {
+    padding: 8px 0;
+}
+.buy-ticket { display: inline-block; padding: 10px 30px; background-color: #4A90E2; color: #fff; text-decoration: none; border-radius: 50px; transition: background-color 0.3s ease; }
+.buy-ticket:hover { background-color: #357ABD; }
+
+/* --- Map Section --- */
+.guide-map-section.white-panel {
+     max-width: 1200px;
+}
+.guide-map-flex { display: flex; gap: 40px; align-items: center; }
+.guide-map-img { flex: 1.2; }
+.guide-map-img img { width: 100%; border-radius: 16px; }
+.guide-map-info { flex: 1; }
+.guide-map-info h4 { font-size: 1.4em; margin-top:0; margin-bottom: 1em; color: #333; }
+.guide-map-info ul { list-style: none; padding: 0; }
+.guide-map-info li { margin-bottom: 1em; }
+.guide-map-info li strong { color: #4A90E2; }
+.guide-map-info li p { margin-top: 0.3em; color: #555; line-height: 1.6; }
+
+/* --- Tips Section --- */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.visit-tips {
+    padding-bottom: 60px;
+}
+
+.tip-card {
+    background: #fff;
+    border-radius: 60px 20px 60px 20px;
+    padding: 35px;
+    text-align: left;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 40px rgba(40, 40, 40, 0.08);
+}
+.tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 45px rgba(40, 40, 40, 0.12);
+}
+.tip-card i {
+    font-size: 2.5em;
+    color: #4A90E2;
+    margin-bottom: 20px;
+    display: block;
+}
+.tip-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+.tip-card p {
+    color: #7f8c8d;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .guide-map-flex { flex-direction: column; }
+    .white-panel { padding: 20px; }
+    main h2 { font-size: 1.8em; }
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+} 

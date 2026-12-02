@@ -1,0 +1,91 @@
+.visit-theme {
+    background: #f6fcff;
+}
+
+.visit-theme .main-nav {
+    position: relative;
+}
+
+.deep-sea-nav .main-nav {
+    background-color: #06172a;
+}
+
+.deep-sea-nav .dropdown-content {
+    background-color: #0a2139;
+}
+
+.deep-sea-nav .nav-list a:hover {
+    color: #b6deff;
+}
+
+.visit-theme main {
+    padding-top: 0;
+}
+
+.visit-theme .visit-banner {
+    padding: clamp(2rem, 6vw, 4.5rem) 0;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(6, 22, 38, .94), rgba(7, 34, 58, .6) 62%, rgba(9, 37, 62, .3)),
+        #102c43 url('../images/2F.jpeg') center 48% / cover;
+}
+
+.visit-banner h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.2;
+    letter-spacing: .04em;
+}
+
+.visit-banner p {
+    max-width: 34rem;
+    margin-top: .75rem;
+    color: #edf5fd;
+}
+
+.visit-banner .visit-action {
+    margin-top: 1.35rem;
+}
+
+.visit-back {
+    display: inline-block;
+    margin-bottom: .65rem;
+    color: #e0efff;
+    text-underline-offset: .2em;
+}
+
+.visit-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 2rem;
+    padding: .55rem 1.35rem;
+    color: #fff;
+    background: #2166ae;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.visit-action:hover:not(:disabled) {
+    background: #18548f;
+}
+
+.visit-theme :focus-visible {
+    outline: 3px solid #1872c8;
+    outline-offset: 3px;
+}
+
+.visit-theme header :focus-visible,
+.visit-banner :focus-visible {
+    outline-color: #a9d7ff;
+}
+
+.visit-content h2 {
+    margin-bottom: .6rem;
+}
+
+.visit-content h2 + p {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}

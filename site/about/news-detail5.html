@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五一假期开放时间调整通知 - 海洋世界水族馆</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .notice-detail {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,95,163,0.1);
+        }
+        
+        .notice-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--ocean-blue);
+        }
+        
+        .notice-title {
+            font-size: 2.2rem;
+            color: var(--ocean-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .notice-meta {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .notice-content {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .time-schedule {
+            background: linear-gradient(135deg, var(--light-blue) 0%, #e3f2fd 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid var(--ocean-blue);
+        }
+        
+        .schedule-title {
+            font-size: 1.3rem;
+            color: var(--ocean-blue);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,95,163,0.1);
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .date {
+            font-weight: 600;
+            color: var(--deep-blue);
+        }
+        
+        .time {
+            background: var(--ocean-blue);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .important-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .important-title {
+            color: #856404;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tips-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .tips-title {
+            color: var(--ocean-blue);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .tips-list li::before {
+            content: '🐠';
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--ocean-blue) 0%, var(--deep-blue) 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ocean-blue);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+        
+        .back-link:hover {
+            color: var(--deep-blue);
+        }
+        
+        @media (max-width: 768px) {
+            .notice-detail {
+                padding: 20px 15px;
+            }
+            
+            .notice-title {
+                font-size: 1.8rem;
+            }
+            
+            .schedule-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/styles/visit-theme.css">
+    <link rel="stylesheet" href="/styles/editorial.css">
+</head>
+<body class="visit-theme editorial-theme article-theme">
+    <header>
+        <nav class="main-nav" aria-label="网站导航">
+            <div class="container">
+                <div class="logo">
+                    <a href="/index.html">
+                        <img src="/images/logo-fish.PNG" alt="海洋世界水族馆">
+                    </a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="/index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="active">关于水族馆</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/about/introduction.html">馆内介绍</a></li>
+                            <li><a href="/about/news.html">动态新闻</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">参观服务</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/visit/guide.html">参观指南</a></li>
+                            <li><a href="/visit/contact.html">联系我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">了解海洋</a>
+                        <ul class="dropdown-content">
+                            <li><a href="/ocean/species.html">生物图谱</a></li>
+                            <li><a href="/ocean/encyclopedia.html">海洋百科</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/my-reservations/" class="login-btn">我的预约</a>
+                    <a href="/login.html" class="login-btn">登录</a>
+                    <a href="/register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="visit-banner article-banner">
+            <div class="container">
+                <p>通知公告</p>
+            </div>
+        </section>
+
+        <section class="notice-detail fade-in">
+            <a href="news.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                返回新闻列表
+            </a>
+            
+            <div class="notice-header">
+                <h1 class="notice-title">五一假期开放时间调整通知</h1>
+                <div class="notice-meta">
+                    <i class="fas fa-calendar-alt"></i> 发布时间：2025年5月1日
+                    <span style="margin: 0 10px;">|</span>
+                    <i class="fas fa-eye"></i> 阅读次数：1,234
+                </div>
+            </div>
+            
+            <div class="notice-content">
+                <p>尊敬的游客朋友们：</p>
+                
+                <p>五一国际劳动节即将到来，为了给广大游客提供更好的参观体验，海洋世界水族馆将在五一假期期间调整开放时间。现将具体安排通知如下：</p>
+                
+                <div class="time-schedule">
+                    <h3 class="schedule-title">
+                        <i class="fas fa-clock"></i> 五一假期开放时间安排
+                    </h3>
+                    
+                    <div class="schedule-item">
+                        <span class="date">5月1日（周四）- 5月3日（周六）</span>
+                        <span class="time">08:30 - 19:00</span>
+                    </div>
+                    
+                    <div class="schedule-item">
+                        <span class="date">5月4日（周日）- 5月5日（周一）</span>
+                        <span class="time">09:00 - 18:00</span>
+                    </div>
+                    
+                    <div class="schedule-item">
+                        <span class="date">5月6日（周二）起</span>
+                        <span class="time">恢复正常时间</span>
+                    </div>
+                </div>
+                
+                <div class="important-notice">
+                    <h3 class="important-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        重要提醒
+                    </h3>
+                    <ul>
+                        <li><strong>最后入场时间：</strong>闭馆前1小时停止售票和入场</li>
+                        <li><strong>特殊展区：</strong>极地展区、深海展区等热门区域可能实行限流措施</li>
+                        <li><strong>表演时间：</strong>海豚表演、企鹅喂食等表演时间将适当调整</li>
+                        <li><strong>停车服务：</strong>停车场将延长开放时间至闭馆后30分钟</li>
+                    </ul>
+                </div>
+                
+                <div class="tips-section">
+                    <h3 class="tips-title">
+                        <i class="fas fa-lightbulb"></i> 参观温馨提示
+                    </h3>
+                    <ul class="tips-list">
+                        <li>建议提前1-2小时到达，避开人流高峰时段（10:00-14:00）</li>
+                        <li>请携带有效身份证件，配合工作人员进行身份验证</li>
+                        <li>馆内禁止携带食物和饮料，设有专门的休息区和餐饮区</li>
+                        <li>请保持安静，不要敲击玻璃或惊吓海洋生物</li>
+                        <li>拍照时请关闭闪光灯，保护海洋生物的眼睛</li>
+                        <li>儿童参观时请家长全程陪同，确保安全</li>
+                        <li>如遇紧急情况，请及时联系工作人员或拨打紧急电话</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-info">
+                    <h3 class="contact-title">
+                        <i class="fas fa-phone"></i> 联系我们
+                    </h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>咨询电话：400-888-8888</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>邮箱：info@aquarium.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>地址：XX市XX区XX路XX号</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p>感谢您对海洋世界水族馆的支持与厚爱！我们将竭诚为您提供优质的参观体验。祝您五一假期愉快！</p>
+                
+                <p style="text-align: right; margin-top: 30px; color: #666;">
+                    海洋世界水族馆<br>
+                    2025年5月1日
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：XX市XX区XX路XX号</p>
+                    <p>电话：XXX-XXXX-XXXX</p>
+                    <p>邮箱：info@aquarium.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>开放时间</h3>
+                    <p>周一至周日：09:00-17:00</p>
+                    <p>（最后入场时间16:30）</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <a href="#" class="login-btn">登录</a>
+                    <a href="#" class="register-btn">注册</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 海洋世界水族馆 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html> 

@@ -1,0 +1,179 @@
+body.light-theme {
+    background-color: #F6FCFF;
+}
+
+/* 页面横幅样式 */
+.page-banner {
+    height: 45px;
+    min-height: 45px;
+    max-height: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../images/banner-introduction.jpg') center center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 0;
+}
+
+.page-banner h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.page-banner p {
+    font-size: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 全屏楼层介绍 */
+.exhibition-areas {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+.floors {
+    display: flex;
+    height: 100%;
+}
+.floor {
+    flex: 1;
+    color: #fff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background-size: cover;
+    background-position: center;
+    font-size: 2em;
+    cursor: pointer;
+    filter: grayscale(0.5) brightness(0.9) contrast(1);
+}
+.floor-4 { background-image: url('../images/4F.jpeg'); }
+.floor-3 { background-image: url('../images/3F.jpg'); }
+.floor-2 { background-image: url('../images/2F.jpeg'); }
+.floor-1 { background-image: url('../images/1F.png'); }
+
+.floor.active,
+.floor:hover {
+    filter: none;
+}
+.floor.gray {
+    flex: 0.8;
+    filter: grayscale(0.9) brightness(0.6);
+}
+.floor-title {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 0.3em;
+    margin-top: 0.6em;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+.floor-desc {
+    font-size: 1.1rem;
+    margin-bottom: 1.2em;
+    margin-top: 0.2em;
+    line-height: 1.5;
+    text-shadow: 0 0 10px rgba(0,0,0,0.7);
+}
+
+/* 主内容区域 */
+.main-content {
+    background-color: #F6FCFF;
+    padding: 80px 0;
+}
+
+.facilities-section h2 {
+    text-align: center;
+    color: #4A90E2;
+    font-weight: 500;
+    font-size: 2.5em;
+    margin-bottom: 60px;
+}
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+.facility-card {
+    background-color: #ffffff;
+    border-radius: 30px 8px 30px 8px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #e0e6f3;
+    transition: all 0.3s ease;
+}
+.facility-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(74, 144, 226, 0.15);
+    border-color: #4A90E2;
+}
+
+.facility-card i {
+    font-size: 2.5em;
+    color: #4A90E2;
+    margin-bottom: 20px;
+}
+
+.facility-card h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+.facility-card p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.services-section {
+    margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+    .floors {
+        flex-direction: column;
+        height: auto;
+    }
+    .floor {
+        height: 50vh;
+    }
+    .facilities-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .area-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facilities-grid,
+    .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .page-banner h1 {
+        font-size: 36px;
+    }
+
+    .facilities-grid,
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .area-card img {
+        height: 200px;
+    }
+} 
